@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { ArticleType } from "interface";
+
+interface Props {
+    type: ArticleType;
+    newer?: CollectionEntry<"articles">;
+    older?: CollectionEntry<"articles">;
+}
+
+const { type, newer, older } = Astro.props;
+const hover =
+    type === ArticleType.DEV
+        ? "group-hover:text-dev"
+        : "group-hover:text-beyond";
+const links = [
+    { article: older, label: "← Older", align: "" },
+    { article: newer, label: "Newer →", align: "sm:text-right sm:col-start-2" },
+];
+---
+
+{(newer || older) && (
+    <nav
+        aria-label="More articles"
+        class="border-divider grid border-t sm:grid-cols-2 sm:gap-x-10"
+    >
+        {links.map(
+            ({ article, label, align }) =>
+                article && (
+                    <a
+                        href={`/articles/${article.id}`}
+                        class:list={[
+                            "group border-divider flex flex-col gap-2 border-b py-6 sm:border-b-0 sm:py-8",
+                            align,
+                        ]}
+                    >
+                        <span class="text-muted font-mono text-xs tracking-widest uppercase">
+                            {label}
+                        </span>
+                        <span
+                            class:list={[
+                                "font-serif leading-snug tracking-tight text-pretty transition-colors",
+                                hover,
+                            ]}
+                        >
+                            {article.data.title}
+                        </span>
+                    </a>
+                ),
+        )}
+    </nav>
+)}

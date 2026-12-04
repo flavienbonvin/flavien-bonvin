@@ -1,11 +1,16 @@
 ---
 import { render } from "astro:content";
-import { getAllArticles } from "@data/articles";
+import {
+    getAllArticles,
+    getBeyondArticles,
+    getDevArticles,
+} from "@data/articles";
 import Layout from "@ui/layout/Layout.astro";
 import LayoutContent from "@ui/layout/LayoutContent.astro";
 import ArticleHeader from "@ui/article/ArticleHeader.astro";
-import type { ArticleMeta } from "interface";
+import { ArticleType, type ArticleMeta } from "interface";
 import ArticleHero from "@ui/article/ArticleHero.astro";
+import ArticlePager from "@ui/article/ArticlePager.astro";
 
 export async function getStaticPaths() {
     const articles = await getAllArticles();
@@ -17,6 +22,16 @@ export async function getStaticPaths() {
 
 const article = Astro.props;
 const { Content } = await render(article);
+
+const isDev = article.data.type === ArticleType.DEV;
+
+// Neighbours in the same section, sorted newest first
+const sectionArticles = isDev
+    ? await getDevArticles()
+    : await getBeyondArticles();
+const index = sectionArticles.findIndex(({ id }) => id === article.id);
+const newer = sectionArticles[index - 1];
+const older = sectionArticles[index + 1];
 
 const pageMeta: ArticleMeta = {
     title: article.data.title,
@@ -31,4 +46,5 @@ const pageMeta: ArticleMeta = {
         <ArticleHero article={article} />
         <Content />
     </LayoutContent>
+    <ArticlePager type={article.data.type} newer={newer} older={older} />
 </Layout>
