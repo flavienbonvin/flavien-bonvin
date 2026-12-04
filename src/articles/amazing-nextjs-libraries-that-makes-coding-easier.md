@@ -244,7 +244,7 @@ That’s how I found that react-code-blocs was a poorly optimized library and th
 
 It’s worth mentioning that source-map-explorer can be used in parallel of @next/bundle-analyzer [GitHub - danvk/source-map-explorer: Analyze and debug space usage through source maps](https://github.com/danvk/source-map-explorer)
 
-You can read how I reduce my bundle size by 30% in this article: [How to easily reduce your NextJS bundle size by 30%?](https://www.flavienbonvin.com/reduce-next-js-bundle/)
+You can read how I reduce my bundle size by 30% in this article: [How to easily reduce your NextJS bundle size by 30%?](/articles/reduce-next-js-bundle)
 
 Doc: [@next/bundle-analyzer - npm](https://www.npmjs.com/package/@next/bundle-analyzer)
 
