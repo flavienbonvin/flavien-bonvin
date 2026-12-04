@@ -49,7 +49,7 @@ Let's start with the basics: the initial requirements. Surprisingly, these haven
 
 ### Color, Fonts
 
-I have 46 different colors on my blog-23 for the light theme and 23 for the dark theme. I'm not sure yet if this will come back to bite me in the future. Only time will tell. To be fair, 12 of those colors are used for the gradients present at the top of the article
+When I launched it, the blog had 46 different colors: 23 for the light theme and 23 for the dark theme, 12 of them for the gradients at the top of each article. It did come back to bite me. The current design uses far fewer: one color per section, each with a darker tone for text, plus an accent and the error and success states.
 
 <Colors />
 
@@ -57,8 +57,10 @@ Fonts-I love fonts. I spend a lot of time looking at fonts and imagining how the
 
 Having only one font was not sufficient; a sans-serif font was also required. I wanted something impactful that caught your eye when you visited the blog. A grotesk font was the logical choice, since the right one can provide a great contrast with the Bitter font. After testing more than 30 fonts, I chose the Space Grotesk font. The lower case 'g' is absolutely stunning with its long tail!
 
+I have since replaced both with Suisse Works, a serif from Swiss Typefaces that now sets the text and the headings alike.
+
 Finally, I need a mono font for the code snippet. I switch between [Berkeley Mono
-](https://usgraphics.com/products/berkeley-mono), [Cartograph](https://connary.com/cartograph.html) and [Ellograph](https://connary.com/fonts/ellograph/) in my code editor. I decided to use Berkeley Mono on the blog as it offers a great contrast with Swiss Works.
+](https://usgraphics.com/products/berkeley-mono), [Cartograph](https://connary.com/cartograph.html) and [Ellograph](https://connary.com/fonts/ellograph/) in my code editor. I decided to use Berkeley Mono on the blog as it offers a great contrast with Suisse Works.
 
 <Fonts />
 
@@ -86,7 +88,7 @@ I used the following packages to make everything happen:
 - [Tailwind CSS](https://tailwindcss.com/), in my opinion, there is no better option on the market.
 - [Resend](https://resend.com), is my newsletter management platform, where I use their [broadcast feature](https://resend.com/blog/send-marketing-emails-with-resend-broadcasts) to manually send newsletters for every new articles.
 - [Zod](https://zod.dev/), is used to ensure that the emails you enter in the newsletter subscription form are valid - which only happens on the server.
-- [Fontsource](https://fontsource.org/), is used to manage the fonts.
+- [Fontsource](https://fontsource.org/), was used to manage the fonts at first. The blog now uses the font API built into Astro.
 - The whole project is built in [TypeScript](https://www.typescriptlang.org/).
 
 Finally, the blog is open source, so feel free to snoop around my code.
