@@ -170,7 +170,7 @@ Finally, I performed some code analysis and removed the old and unused code. Thi
 
 I had a feeling that this step would be the one that brought the most results, but I wasn’t expecting such an improvement! Shaving 30% of the bundle size by simply making smarter choices when it comes to library selection or feature implementation seems crazy.
 
-## Do Not Use Server Data in useEffects
+## Do not use server data in useEffects
 
 Next offers the possibility of fetching data on the server and using it on the client. This helps speed up the page since the server's connection to your data is probably faster than the user's. Besides, having the data on page loads reduces the number of network calls.
 
