@@ -10,6 +10,11 @@
     "observability": {
         "enabled": true,
     },
+    // Public Turnstile site key (Cloudflare dashboard > Turnstile). The secret
+    // key is NOT stored here: `wrangler secret put TURNSTILE_SECRET_KEY`.
+    "vars": {
+        "TURNSTILE_SITE_KEY": "REPLACE_WITH_TURNSTILE_SITE_KEY",
+    },
     "kv_namespaces": [
         {
             "binding": "NEWSLETTER_TOKENS",

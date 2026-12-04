@@ -3,6 +3,7 @@ import { z } from "astro/zod";
 import { env } from "cloudflare:workers";
 import { resend } from "@utils/resend";
 import { sendNewsletterEmail } from "@emails/sendEmail";
+import { verifyTurnstile } from "@utils/turnstile";
 
 const tokenTtl = { expirationTtl: 60 * 30 };
 
@@ -18,8 +19,22 @@ export const server = {
         accept: "form",
         input: z.object({
             email: z.email(),
+            "cf-turnstile-response": z.string().min(1),
         }),
-        handler: async ({ email }) => {
+        handler: async (input, context) => {
+            const { email } = input;
+            const isHuman = await verifyTurnstile(
+                input["cf-turnstile-response"],
+                env.TURNSTILE_SECRET_KEY,
+                context.request.headers.get("CF-Connecting-IP"),
+            );
+            if (!isHuman) {
+                throw new ActionError({
+                    message: "Verification failed, please try again.",
+                    code: "FORBIDDEN",
+                });
+            }
+
             try {
                 const subKV = env.NEWSLETTER_TOKENS;
 

@@ -8,16 +8,20 @@ import PageHeader from "@ui/shared/PageHeader.astro";
 import type { PageMeta } from "interface";
 import { actions } from "astro:actions";
 import { isInputError } from "astro:actions";
+import { env } from "cloudflare:workers";
 
 const pageMeta: PageMeta = {
     title: "Newsletter | Flavien Bonvin",
     description: "One article at a time. No campaigns, no filler.",
 };
 
+const turnstileSiteKey = env.TURNSTILE_SITE_KEY;
+
 const result = Astro.getActionResult(actions.subscribeNewsletter);
 
 const errorMessage =
-    result?.error?.code === "INTERNAL_SERVER_ERROR"
+    result?.error?.code === "INTERNAL_SERVER_ERROR" ||
+    result?.error?.code === "FORBIDDEN"
         ? result?.error?.message
         : undefined;
 
@@ -49,6 +53,13 @@ const successMessage = result?.data?.success
             aria-describedby="error"
         />
 
+        <div
+            class="cf-turnstile"
+            data-sitekey={turnstileSiteKey}
+            data-theme="auto"
+        >
+        </div>
+
         <button
             class="border-divider hover:border-focus w-full cursor-pointer border px-4 py-2.5 font-mono text-xs tracking-widest uppercase transition-colors"
             type="submit"
@@ -56,6 +67,12 @@ const successMessage = result?.data?.success
             Subscribe
         </button>
     </form>
+
+    <script
+        is:inline
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer></script>
 
     <div class="mt-4 h-4 font-mono text-xs">
         {errorMessage && <p class="text-error">{errorMessage}</p>}
