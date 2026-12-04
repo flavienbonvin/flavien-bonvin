@@ -1,27 +1,31 @@
 ---
 import { ArticleType } from "interface";
+import Marker from "@ui/atoms/Marker.astro";
 
 interface Props {
     type: ArticleType;
+    count: number;
 }
 
-const { type } = Astro.props;
+const { type, count } = Astro.props;
 const isDev = type === ArticleType.DEV;
 ---
 
-<div class="border-divider flex justify-between border-b py-4">
-    <h2
-        class:list={[
-            "border-l-2 pl-3 font-mono text-xs font-bold tracking-wider uppercase",
-            isDev ? "text-dev" : "text-beyond",
-        ]}
-    >
+<div class="border-divider flex items-center justify-between border-b py-4">
+    <h2 class="text-ink flex items-center gap-3 font-mono text-xs font-bold tracking-widest uppercase">
+        <Marker className={isDev ? "bg-dev" : "bg-beyond"} />
         {isDev ? "Dev" : "Beyond"}
     </h2>
     <a
         href={isDev ? "/articles/dev" : "/articles/beyond"}
-        class="text-muted hover:text-ink transition-colors font-mono text-xs tracking-tighter italic duration-150"
+        class="text-muted hover:text-ink group font-mono text-xs tracking-widest uppercase transition-colors duration-150"
     >
-        All articles
+        All {count} articles
+        <span
+            aria-hidden="true"
+            class="ml-1 inline-block transition-transform duration-150 group-hover:translate-x-0.5"
+        >
+            →
+        </span>
     </a>
 </div>

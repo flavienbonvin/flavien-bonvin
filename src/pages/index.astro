@@ -1,13 +1,16 @@
 ---
+import { Image } from "astro:assets";
+
 import Layout from "@ui/layout/Layout.astro";
+import portrait from "../assets/about/flavien_bonvin.jpg";
 import { getBeyondArticles, getDevArticles } from "@data/articles";
 import ArticleList from "@ui/article/ArticleList.astro";
 import ArticleSection from "@ui/article/ArticleSection.astro";
 
 import { ArticleType, type PageMeta } from "interface";
 
-const devArticles = await getDevArticles(5);
-const beyondArticles = await getBeyondArticles(5);
+const devArticles = await getDevArticles();
+const beyondArticles = await getBeyondArticles();
 
 const pageMeta: PageMeta = {
     title: "Flavien Bonvin",
@@ -17,9 +20,30 @@ const pageMeta: PageMeta = {
 ---
 
 <Layout pageMeta={pageMeta}>
-    <h1 class="sr-only">{pageMeta.title}</h1>
-    <ArticleSection type={ArticleType.DEV} />
-    <ArticleList articles={devArticles} />
-    <ArticleSection type={ArticleType.BEYOND} />
-    <ArticleList articles={beyondArticles} />
+    <!-- A short introduction: the About page holds the full story -->
+    <section class="mt-4 mb-16 flex items-center gap-5 sm:mt-8 sm:mb-20">
+        <a href="/about" class="shrink-0" aria-label="About Flavien Bonvin">
+            <Image
+                src={portrait}
+                alt=""
+                widths={[80, 160]}
+                sizes="80px"
+                class="size-16 object-cover sm:size-20"
+            />
+        </a>
+        <div>
+            <h1 class="mb-1 font-serif text-2xl leading-tight font-bold tracking-tighter text-balance sm:text-3xl">
+                Hello, I’m Flavien&nbsp;Bonvin
+            </h1>
+            <p class="text-muted font-serif text-base text-pretty italic">
+                Frontend engineer in Switzerland, writing about web development
+                and everything in between.
+            </p>
+        </div>
+    </section>
+
+    <ArticleSection type={ArticleType.DEV} count={devArticles.length} />
+    <ArticleList articles={devArticles.slice(0, 5)} />
+    <ArticleSection type={ArticleType.BEYOND} count={beyondArticles.length} />
+    <ArticleList articles={beyondArticles.slice(0, 5)} />
 </Layout>
