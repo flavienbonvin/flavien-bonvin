@@ -1,17 +1,24 @@
 import type { Metadata } from "./interface";
 
+// sRGB equivalents of the site's tokens (src/global.css, light theme). The
+// category blocks are the fills at 90% over the background, like the article
+// hero, so a shared link looks like the page it opens.
 const COLORS = {
-    background: "#F9F9F7",
-    ink: "#27271F",
-    muted: "#71717A",
-    dev: "#0BBCD4",
-    beyond: "#E06035",
+    background: "#F8F8F8",
+    ink: "#222222",
+    muted: "#717171",
+    dev: "#19CEFE",
+    beyond: "#FE7656",
+    onBlock: "rgba(0, 0, 0, 0.75)",
+    categoryWord: "rgba(0, 0, 0, 0.85)",
 };
+
+const PADDING_X = 72;
 
 export const getImageMarkup = (metadata: Metadata) => {
     const isDev = metadata.type === "dev";
     const typeColor = isDev ? COLORS.dev : COLORS.beyond;
-    const typeLabel = isDev ? "DEV" : "BEYOND";
+    const typeLabel = isDev ? "Dev" : "Beyond";
 
     return {
         type: "div",
@@ -21,51 +28,42 @@ export const getImageMarkup = (metadata: Metadata) => {
                 flexDirection: "column",
                 width: "100%",
                 height: "100%",
+                backgroundColor: COLORS.background,
             },
             children: [
+                // Color block, as in the article hero: tags start at the
+                // middle, the category name sits large at the bottom left
                 {
                     type: "div",
                     props: {
                         style: {
                             display: "flex",
-                            flexDirection: "column",
-                            justifyContent: "space-between",
+                            position: "relative",
                             backgroundColor: typeColor,
-                            height: "40%",
-                            padding: "52px 72px",
+                            height: "44%",
+                            overflow: "hidden",
                         },
                         children: [
-                            {
-                                type: "span",
-                                props: {
-                                    style: {
-                                        fontFamily: "IBMPlexMono",
-                                        fontSize: 16,
-                                        fontWeight: 600,
-                                        color: "rgba(255,255,255,0.85)",
-                                        letterSpacing: "0.2em",
-                                        textTransform: "uppercase",
-                                    },
-                                    children: typeLabel,
-                                },
-                            },
                             {
                                 type: "div",
                                 props: {
                                     style: {
                                         display: "flex",
-                                        flexWrap: "wrap",
-                                        columnGap: 28,
+                                        flexDirection: "column",
+                                        position: "absolute",
+                                        top: 40,
+                                        left: "50%",
+                                        rowGap: 6,
                                     },
                                     children: metadata.tags.map((tag) => ({
                                         type: "span",
                                         props: {
                                             style: {
-                                                fontFamily: "IBMPlexMono",
-                                                fontSize: 13,
-                                                fontWeight: 600,
-                                                color: "rgba(255,255,255,0.65)",
-                                                letterSpacing: "0.15em",
+                                                fontFamily: "BerkeleyMono",
+                                                fontSize: 16,
+                                                fontWeight: 400,
+                                                color: COLORS.onBlock,
+                                                letterSpacing: "0.1em",
                                                 textTransform: "uppercase",
                                             },
                                             children: tag,
@@ -73,19 +71,36 @@ export const getImageMarkup = (metadata: Metadata) => {
                                     })),
                                 },
                             },
+                            {
+                                type: "span",
+                                props: {
+                                    style: {
+                                        position: "absolute",
+                                        left: PADDING_X - 8,
+                                        bottom: -4,
+                                        fontFamily: "SuisseWorks",
+                                        fontSize: 170,
+                                        fontWeight: 700,
+                                        lineHeight: 0.75,
+                                        letterSpacing: "-0.05em",
+                                        color: COLORS.categoryWord,
+                                    },
+                                    children: typeLabel,
+                                },
+                            },
                         ],
                     },
                 },
 
+                // Title and small print
                 {
                     type: "div",
                     props: {
                         style: {
                             display: "flex",
                             flexDirection: "column",
-                            backgroundColor: COLORS.background,
-                            height: "60%",
-                            padding: "44px 72px",
+                            flexGrow: 1,
+                            padding: `40px ${PADDING_X}px 44px`,
                         },
                         children: [
                             {
@@ -102,13 +117,13 @@ export const getImageMarkup = (metadata: Metadata) => {
                                             type: "div",
                                             props: {
                                                 style: {
-                                                    fontFamily: "Lora",
-                                                    fontSize: 54,
+                                                    fontFamily: "SuisseWorks",
+                                                    fontSize: 56,
                                                     fontWeight: 700,
                                                     color: COLORS.ink,
-                                                    lineHeight: 1.2,
-                                                    letterSpacing: "-0.01em",
-                                                    maxHeight: "200px",
+                                                    lineHeight: 1.05,
+                                                    letterSpacing: "-0.03em",
+                                                    maxHeight: "180px",
                                                     overflow: "hidden",
                                                 },
                                                 children: metadata.title,
@@ -126,36 +141,24 @@ export const getImageMarkup = (metadata: Metadata) => {
                                         justifyContent: "space-between",
                                         alignItems: "center",
                                         flexShrink: 0,
-                                        marginTop: "20px",
                                     },
                                     children: [
-                                        {
-                                            type: "span",
-                                            props: {
-                                                style: {
-                                                    fontFamily: "IBMPlexMono",
-                                                    fontSize: 14,
-                                                    fontWeight: 400,
-                                                    color: COLORS.muted,
-                                                    letterSpacing: "0.03em",
-                                                },
-                                                children: "flavien bonvin",
+                                        "flavien bonvin",
+                                        `${metadata.readingTime} min read`,
+                                    ].map((text) => ({
+                                        type: "span",
+                                        props: {
+                                            style: {
+                                                fontFamily: "BerkeleyMono",
+                                                fontSize: 16,
+                                                fontWeight: 400,
+                                                color: COLORS.muted,
+                                                letterSpacing: "0.1em",
+                                                textTransform: "uppercase",
                                             },
+                                            children: text,
                                         },
-                                        {
-                                            type: "span",
-                                            props: {
-                                                style: {
-                                                    fontFamily: "IBMPlexMono",
-                                                    fontSize: 14,
-                                                    fontWeight: 400,
-                                                    color: COLORS.muted,
-                                                    letterSpacing: "0.03em",
-                                                },
-                                                children: `${metadata.readingTime} min read`,
-                                            },
-                                        },
-                                    ],
+                                    })),
                                 },
                             },
                         ],

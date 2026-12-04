@@ -36,6 +36,7 @@
         "prettier-plugin-tailwindcss": "^0.8.1",
         "satori": "^0.64.3",
         "tailwindcss": "^4.3.5",
+        "wawoff2": "^2.0.1",
         "wrangler": "^4.170.0"
     }
 }

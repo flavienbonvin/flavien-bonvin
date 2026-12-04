@@ -5,7 +5,7 @@ import { Resvg } from "@resvg/resvg-js";
 import { writeFileSync } from "fs";
 import { getImageMarkup } from "./imageMarkup.mts";
 
-const FONTS = getFonts();
+const FONTS = await getFonts();
 
 export const generateSVG = async (metadata: Metadata) => {
     const svg = await satori(getImageMarkup(metadata), {
@@ -13,27 +13,21 @@ export const generateSVG = async (metadata: Metadata) => {
         height: 630,
         fonts: [
             {
-                name: "Inter",
-                data: FONTS.inter,
-                weight: 400,
-                style: "normal",
-            },
-            {
-                name: "Lora",
-                data: FONTS.lora,
+                name: "SuisseWorks",
+                data: FONTS.suisseWorksBold,
                 weight: 700,
                 style: "normal",
             },
             {
-                name: "IBMPlexMono",
-                data: FONTS.iBMPlexMono,
+                name: "BerkeleyMono",
+                data: FONTS.berkeleyMono,
                 weight: 400,
                 style: "normal",
             },
             {
-                name: "IBMPlexMono",
-                data: FONTS.iBMPlexMonoSemiBold,
-                weight: 600,
+                name: "BerkeleyMono",
+                data: FONTS.berkeleyMonoBold,
+                weight: 700,
                 style: "normal",
             },
         ],

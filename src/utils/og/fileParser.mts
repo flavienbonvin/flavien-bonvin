@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import type { Article, Metadata } from "./interface";
+import { decompress } from "wawoff2";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PROJECT = join(ROOT, "../../..");
@@ -22,14 +23,18 @@ export const getArticlePath = (): Article[] => {
     });
 };
 
-export const getFonts = () => {
+// The share images use the same fonts as the site. Satori can't read woff2,
+// so the files are decompressed in memory: no converted copies on disk.
+const readWoff2 = async (fileName: string) => {
+    const ttf = await decompress(readFileSync(join(FONT_DIR, fileName)));
+    return Buffer.from(ttf);
+};
+
+export const getFonts = async () => {
     return {
-        inter: readFileSync(join(FONT_DIR, "Inter.ttf")),
-        lora: readFileSync(join(FONT_DIR, "Lora.ttf")),
-        iBMPlexMono: readFileSync(join(FONT_DIR, "IBMPlexMono.ttf")),
-        iBMPlexMonoSemiBold: readFileSync(
-            join(FONT_DIR, "IBMPlexMono-SemiBold.ttf"),
-        ),
+        suisseWorksBold: await readWoff2("SuisseWorks-Bold-WebS.woff2"),
+        berkeleyMono: await readWoff2("BerkeleyMono-Regular.woff2"),
+        berkeleyMonoBold: await readWoff2("BerkeleyMono-Bold.woff2"),
     };
 };
 
