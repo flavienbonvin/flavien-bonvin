@@ -7,7 +7,15 @@ interface Props {
 ---
 
 <article
+    style={{
+        "--category":
+            Astro.props.type === ArticleType.DEV
+                ? "var(--dev)"
+                : "var(--beyond)",
+    }}
     class:list={[
+        // Hook for the end mark in global.css
+        "article-body",
         // Base: prose-lg on wider screens makes the 65ch measure match the
         // max-w-3xl column, so the text, hero and rules share one right edge
         "prose prose-zinc dark:prose-invert sm:prose-lg mb-10",
@@ -23,8 +31,8 @@ interface Props {
         "prose-code:font-mono prose-code:font-normal prose-code:before:content-none prose-code:after:content-none sm:prose-code:text-wrap",
         // Code blocks: hairline frame, square corners, like the other boxes
         "prose-pre:border prose-pre:border-divider prose-pre:rounded-none prose-pre:leading-relaxed",
-        // Blockquote
-        "prose-blockquote:border-l-divider prose-blockquote:font-medium",
+        // Blockquote: a pull quote, larger, ruled in the category color
+        "prose-blockquote:border-l-2 prose-blockquote:border-l-(--category) prose-blockquote:pl-6 prose-blockquote:font-medium prose-blockquote:text-ink prose-blockquote:text-xl sm:prose-blockquote:text-2xl prose-blockquote:leading-snug prose-blockquote:tracking-tight",
         // Divider (hr): full column hairline, like every other rule
         "prose-hr:border-divider",
         // Figures

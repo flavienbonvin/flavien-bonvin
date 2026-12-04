@@ -66,6 +66,16 @@ html {
     outline-offset: 4px;
 }
 
+/* End mark: a small square after the last paragraph, like in print */
+.article-body > p:last-child::after {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin-left: 0.4em;
+    background-color: var(--category);
+}
+
 /* Inline code styling */
 .astro-code,
 .astro-code span {
