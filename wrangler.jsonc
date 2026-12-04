@@ -13,7 +13,7 @@
     // Public Turnstile site key (Cloudflare dashboard > Turnstile). The secret
     // key is NOT stored here: `wrangler secret put TURNSTILE_SECRET_KEY`.
     "vars": {
-        "TURNSTILE_SITE_KEY": "REPLACE_WITH_TURNSTILE_SITE_KEY",
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGfj1njTj6I9B_qA",
     },
     "kv_namespaces": [
         {
