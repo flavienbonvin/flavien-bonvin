@@ -9,7 +9,7 @@ import MetaFavicon from "@ui/layout/MetaFavicon.astro";
 import Header from "@ui/shared/Header.astro";
 import Footer from "@ui/shared/Footer.astro";
 
-import type { ArticleMeta, PageMeta } from "interface";
+import { ArticleType, type ArticleMeta, type PageMeta } from "interface";
 
 import "../../global.css";
 import NewsletterCard from "@ui/newsletter/NewsletterCard.astro";
@@ -18,6 +18,16 @@ interface Props {
     pageMeta: PageMeta | ArticleMeta;
     hideNewsletter?: boolean;
 }
+
+const { pageMeta } = Astro.props;
+
+// Article pages highlight their section in the navigation
+const section =
+    "article" in pageMeta
+        ? pageMeta.article.data.type === ArticleType.DEV
+            ? "/articles/dev"
+            : "/articles/beyond"
+        : undefined;
 ---
 
 <html lang="en">
@@ -32,9 +42,11 @@ interface Props {
         <Font cssVariable="--font-berkeley-mono" preload />
     </head>
 
-    <body class="bg-background mx-auto max-w-3xl px-4 antialiased lg:px-0">
-        <Header />
-        <slot />
+    <body class="bg-background text-ink mx-auto flex min-h-dvh max-w-3xl flex-col px-4 antialiased lg:px-0">
+        <Header section={section} />
+        <main class="flex-1">
+            <slot />
+        </main>
         {!Astro.props.hideNewsletter && <NewsletterCard />}
         <Footer />
     </body>

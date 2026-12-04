@@ -54,6 +54,18 @@ html {
     --color-success: var(--success);
 }
 
+/* Text selection outside articles, which use their category color */
+::selection {
+    background-color: var(--accent);
+    color: oklch(25% 0 0);
+}
+
+/* Keyboard focus: a hairline in ink, offset like the link underlines */
+:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 4px;
+}
+
 /* Inline code styling */
 .astro-code,
 .astro-code span {

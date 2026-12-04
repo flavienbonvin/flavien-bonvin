@@ -8,21 +8,29 @@ interface Props {
 
 <article
     class:list={[
-        // Base
-        "prose prose-zinc dark:prose-invert mb-10",
+        // Base: prose-lg on wider screens makes the 65ch measure match the
+        // max-w-3xl column, so the text, hero and rules share one right edge
+        "prose prose-zinc dark:prose-invert sm:prose-lg mb-10",
         // Headings
-        "prose-headings:font-serif prose-headings:font-medium prose-headings:tracking-tight prose-h3:text-xl prose-h4:text-lg font-serif",
+        "prose-headings:font-serif prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-balance prose-h3:text-xl sm:prose-h3:text-2xl prose-h4:text-lg sm:prose-h4:text-xl font-serif",
+        // Paragraphs
+        "prose-p:text-pretty prose-li:text-pretty",
         // Links
-        "prose-a:underline-offset-4 prose-a:decoration-divider",
+        "prose-a:underline-offset-4 prose-a:decoration-divider prose-a:transition-colors",
         // Strong
         "prose-strong:font-medium",
-        // Code
-        "prose-code:font-mono sm:prose-code:text-wrap",
+        // Inline code: the mono face already sets it apart, no backticks
+        "prose-code:font-mono prose-code:font-normal prose-code:before:content-none prose-code:after:content-none sm:prose-code:text-wrap",
+        // Code blocks: hairline frame, square corners, like the other boxes
+        "prose-pre:border prose-pre:border-divider prose-pre:rounded-none prose-pre:leading-relaxed",
         // Blockquote
         "prose-blockquote:border-l-divider prose-blockquote:font-medium",
-        // Divider (hr)
-        "prose-hr:border-divider prose-hr:mx-auto prose-hr:w-1/2",
-        // Category theme
+        // Divider (hr): full column hairline, like every other rule
+        "prose-hr:border-divider",
+        // Figures
+        "prose-figcaption:font-serif prose-figcaption:italic prose-figcaption:text-muted",
+        // Category theme (dark text keeps selections readable in dark mode)
+        "selection:text-black",
         Astro.props.type === ArticleType.DEV &&
             "selection:bg-dev/90 prose-a:hover:decoration-dev/90",
         Astro.props.type === ArticleType.BEYOND &&

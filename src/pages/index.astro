@@ -17,6 +17,7 @@ const pageMeta: PageMeta = {
 ---
 
 <Layout pageMeta={pageMeta}>
+    <h1 class="sr-only">{pageMeta.title}</h1>
     <ArticleSection type={ArticleType.DEV} />
     <ArticleList articles={devArticles} />
     <ArticleSection type={ArticleType.BEYOND} />

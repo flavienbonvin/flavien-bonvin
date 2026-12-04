@@ -1,37 +1,49 @@
 ---
 import LinkGhost from "@ui/atoms/LinkGhost.astro";
 
-const isActive = (path: string) => Astro.url.pathname === path;
+interface Props {
+    // Section the current page belongs to, when it differs from its URL
+    section?: string;
+}
+
+const links = [
+    { href: "/articles/dev", label: "Dev" },
+    { href: "/articles/beyond", label: "Beyond" },
+    { href: "/about", label: "About" },
+];
+
+const isActive = (path: string) =>
+    Astro.url.pathname.replace(/\/$/, "") === path ||
+    Astro.props.section === path;
 ---
 
 <header class="border-divider mb-10 flex h-14 items-center border-b">
     <nav class="flex w-full justify-between">
         <a
-            class="text-ink hover:text-muted font-mono text-sm font-medium"
-            href="/">flavien bonvin</a
+            class="text-ink hover:text-muted font-mono text-sm font-medium transition-colors duration-150"
+            href="/"
         >
+            flavien bonvin
+        </a>
         <div class="flex gap-5">
-            <LinkGhost
-                target="_self"
-                className={isActive("/articles/dev")
-                    ? undefined
-                    : "text-muted hover:text-ink"}
-                href="/articles/dev">Dev</LinkGhost
-            >
-            <LinkGhost
-                target="_self"
-                className={isActive("/articles/beyond")
-                    ? undefined
-                    : "text-muted hover:text-ink"}
-                href="/articles/beyond">Beyond</LinkGhost
-            >
-            <LinkGhost
-                target="_self"
-                className={isActive("/about")
-                    ? undefined
-                    : "text-muted hover:text-ink"}
-                href="/about">About</LinkGhost
-            >
+            {links.map(({ href, label }) => (
+                <LinkGhost
+                    target="_self"
+                    className={
+                        isActive(href)
+                            ? "text-ink"
+                            : "text-muted hover:text-ink"
+                    }
+                    href={href}
+                    aria-current={
+                        Astro.url.pathname.replace(/\/$/, "") === href
+                            ? "page"
+                            : undefined
+                    }
+                >
+                    {label}
+                </LinkGhost>
+            ))}
         </div>
     </nav>
 </header>

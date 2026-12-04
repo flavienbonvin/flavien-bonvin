@@ -19,82 +19,91 @@ const pageMeta: PageMeta = {
 ---
 
 <Layout pageMeta={pageMeta}>
-    <PageHeader title="Hello, I'm Flavien Bonvin">
-        Frontend software engineer based in Switzerland.<br /> Currently working at
+    <PageHeader title="Hello, I’m Flavien Bonvin">
+        Frontend software engineer based in Switzerland.
+        <br /> Currently working at
         <LinkInline
             href="https://www.proton.me"
             target="_blank"
-            className="hover:text-ink">Proton</LinkInline
+            className="hover:text-ink"
         >
+            Proton
+        </LinkInline>
     </PageHeader>
 
-    <section
-        class="prose text-ink prose-p:font-serif prose-p:text-ink prose-a:text-ink prose-strong:text-ink prose-figcaption:font-serif pt-4 pb-20"
-    >
+    <section class="prose sm:prose-lg text-ink font-serif prose-p:font-serif prose-p:text-ink prose-p:text-pretty prose-a:text-ink prose-strong:text-ink prose-figcaption:font-serif prose-figcaption:italic prose-figcaption:text-muted pb-20">
         <Image
             src={flavien}
             alt="Blog author picture"
-            class="mx-auto sm:w-2/3"
+            class="sm:w-2/3"
             width={1200}
         />
-        <p>Hello. I'm Flavien Bonvin, a Swiss frontend engineer.</p>
+        <p>Hello. I’m Flavien Bonvin, a Swiss frontend engineer.</p>
         <p>
-            I'm currently working at <LinkInline
+            I’m currently working at{" "}
+            <LinkInline
                 href="https://www.proton.me"
                 target="_blank"
-                className="hover:text-ink">Proton</LinkInline
-            >, more specifically on Proton Mail and Proton Calendar. Before
-            that, I worked in a small Lausanne-based agency.
+                className="hover:text-ink"
+            >
+                Proton
+            </LinkInline>
+            , more specifically on Proton Mail and Proton Calendar. Before that,
+            I worked in a small Lausanne-based agency.
         </p>
-        <hr class="border-divider mx-auto w-1/2" />
+        <hr class="border-divider" />
         <p>
             I have many hobbies: mountaineering, sports, cold plunges in Lake
-            Geneva, coffee, and reading. You'll find those interests in the
-            <LinkInline href="/articles/beyond">beyond</LinkInline> section of the
-            blog. Technical articles live in the <LinkInline
-                href="/articles/dev">dev</LinkInline
-            > section.
+            Geneva, coffee, and reading. You’ll find those interests in the{" "}
+            <LinkInline href="/articles/beyond">beyond</LinkInline> section of
+            the blog. Technical articles live in the{" "}
+            <LinkInline href="/articles/dev">dev</LinkInline> section.
         </p>
         <figure>
             <Image
                 src={alps}
                 alt="Picture taken in the middle of the alps, in the village where I grew up"
-                class="mx-auto sm:w-2/3"
+                class="sm:w-2/3"
                 width={1200}
             />
-            <figcaption class="text-center text-sm text-pretty">
+            <figcaption class="text-pretty">
                 View of the alps from the village where I grew up
             </figcaption>
         </figure>
 
         <p>
-            You can find me on <LinkInline
+            You can find me on{" "}
+            <LinkInline
                 target="_blank"
                 href="https://twitter.com/flavienbonvin"
-                >@FlavienBonvin</LinkInline
-            >. I'm also on <LinkInline
-                target="_blank"
-                href="https://github.com/flavienbonvin">GitHub</LinkInline
-            >, or even <LinkInline
+            >
+                @FlavienBonvin
+            </LinkInline>
+            . I’m also on{" "}
+            <LinkInline target="_blank" href="https://github.com/flavienbonvin">
+                GitHub
+            </LinkInline>
+            , or even{" "}
+            <LinkInline
                 target="_blank"
                 href="https://www.linkedin.com/in/flavienbonvin/"
-                >LinkedIn</LinkInline
-            >. Finally, feel free to drop a message at <LinkInline
-                href="mailto:hello@flavienbonvin.com"
-                >hello@flavienbonvin.com</LinkInline
-            >.
+            >
+                LinkedIn
+            </LinkInline>
+            . Finally, feel free to drop a message at{" "}
+            <LinkInline href="mailto:hello@flavienbonvin.com">
+                hello@flavienbonvin.com
+            </LinkInline>
+            .
         </p>
 
         <figure>
             <Image
                 src={lausanne}
                 alt="Picture of the Geneva lake, in the city of Lausanne where I currently live"
-                class="mx-auto"
                 width={1200}
             />
-            <figcaption class="text-center text-sm">
-                Lake Geneva in Lausanne, where I live
-            </figcaption>
+            <figcaption>Lake Geneva in Lausanne, where I live</figcaption>
         </figure>
     </section>
 </Layout>

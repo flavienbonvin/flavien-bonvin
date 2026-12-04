@@ -12,6 +12,10 @@ const { href, target, className } = Astro.props;
     href={href}
     target={target}
     rel={target === "_blank" ? "noopener noreferrer" : undefined}
-    class:list={["underline transition-colors duration-150", className]}
-    ><slot /></a
+    class:list={[
+        "decoration-divider hover:decoration-focus underline underline-offset-4 transition-colors duration-150",
+        className,
+    ]}
 >
+    <slot />
+</a>

@@ -1,19 +1,25 @@
 ---
+import type { HTMLAttributes } from "astro/types";
+
 interface Props {
     href: string;
     target?: "_blank" | "_self";
     className?: string;
+    "aria-current"?: HTMLAttributes<"a">["aria-current"];
 }
 
-const { href, target, className } = Astro.props;
+const { href, target, className, "aria-current": ariaCurrent } = Astro.props;
 ---
 
 <a
     href={href}
     target={target}
+    aria-current={ariaCurrent}
     rel={target === "_blank" ? "noopener noreferrer" : undefined}
     class:list={[
-        "transition-color inline-flex items-center font-mono text-xs tracking-widest uppercase duration-150",
+        "transition-colors inline-flex items-center font-mono text-xs tracking-widest uppercase duration-150",
         className,
-    ]}><slot /></a
+    ]}
 >
+    <slot />
+</a>
