@@ -35,9 +35,13 @@ const pageMeta: PageMeta = {
         <div class="grid gap-8 sm:grid-cols-2 sm:items-start">
             <Image
                 src={flavien}
-                alt="Blog author picture"
+                alt="Flavien Bonvin smiling, in a cap and hooded jacket, in front of a rocky landscape"
                 class="m-0! w-full"
                 width={1200}
+                widths={[400, 800]}
+                sizes="(min-width: 768px) 384px, 100vw"
+                loading="eager"
+                fetchpriority="high"
             />
             <!-- The first line is trimmed to its cap height, so the top of
                  the letters meets the top of the photo -->
@@ -68,9 +72,11 @@ const pageMeta: PageMeta = {
         <figure class="grid gap-3 sm:grid-cols-3 sm:items-end sm:gap-8">
             <Image
                 src={alps}
-                alt="Picture taken in the middle of the alps, in the village where I grew up"
+                alt="Village houses on a green hillside with orchards, below the Alps and a cloudy sky"
                 class="m-0 w-full sm:col-span-2"
                 width={1200}
+                widths={[512, 1024]}
+                sizes="(min-width: 768px) 512px, 100vw"
             />
             <figcaption class="m-0 text-pretty"
                 >View of the alps from the village where I grew up</figcaption
@@ -98,8 +104,10 @@ const pageMeta: PageMeta = {
         <figure>
             <Image
                 src={lausanne}
-                alt="Picture of the Geneva lake, in the city of Lausanne where I currently live"
+                alt="Lake Geneva seen from the shore in Lausanne, with the mountains across the water"
                 width={1200}
+                widths={[768, 1536]}
+                sizes="(min-width: 768px) 768px, 100vw"
             />
             <figcaption>Lake Geneva in Lausanne, where I live</figcaption>
         </figure>
