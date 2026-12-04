@@ -1,17 +1,45 @@
 import rss from "@astrojs/rss";
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { render } from "astro:content";
+import mdxRenderer from "@astrojs/mdx/server.js";
 import { getAllArticles } from "@data/articles";
-import { marked } from "marked";
 import xss from "xss";
 
-export const GET = async ({ site }: { site: string | undefined }) => {
+// Feed readers resolve nothing: every internal URL must be absolute
+const absolutize = (html: string, site: string) =>
+    html.replace(/(src|href)="\/(?!\/)/g, `$1="${site.replace(/\/$/, "")}/`);
+
+export const GET = async ({ site }: { site: URL | undefined }) => {
     const articles = await getAllArticles();
     if (!articles || !site) {
         return new Response("Not found", { status: 404 });
     }
 
-    const articleContent = await Promise.all(
-        articles.map(async (article) => {
-            return marked.parse(article.body ?? "");
+    // Render each article like the site does, so MDX components, images
+    // and code highlighting become real HTML instead of raw source
+    // The renderer is imported statically: the Cloudflare runtime used to
+    // prerender can't load it by path the way loadRenderers() does
+    const container = await AstroContainer.create();
+    container.addServerRenderer({ name: "@astrojs/mdx", renderer: mdxRenderer });
+
+    const sorted = [...articles].sort(
+        (a, b) =>
+            b.data.publicationDate.getTime() - a.data.publicationDate.getTime(),
+    );
+
+    const items = await Promise.all(
+        sorted.map(async (article) => {
+            const { Content } = await render(article);
+            const html = await container.renderToString(Content);
+
+            return {
+                title: article.data.title,
+                author: `hello@flavienbonvin.com (Flavien Bonvin)`,
+                pubDate: article.data.publicationDate,
+                description: article.data.description,
+                content: xss(absolutize(html, site.toString())),
+                link: `/articles/${article.id}`,
+            };
         }),
     );
 
@@ -21,13 +49,6 @@ export const GET = async ({ site }: { site: string | undefined }) => {
         description:
             "Flavien Bonvin personal blog where I speak about web development and beyond.",
         site: site,
-        items: articles.map((article, index) => ({
-            title: article.data.title,
-            author: `hello@flavienbonvin.com (Flavien Bonvin)`,
-            pubDate: article.data.publicationDate,
-            description: article.data.description,
-            content: xss(articleContent[index]),
-            link: `/articles/${article.id}`,
-        })),
+        items,
     });
 };

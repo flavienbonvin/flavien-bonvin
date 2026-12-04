@@ -23,7 +23,6 @@
         "@astrojs/rss": "^4.0.20",
         "@astrojs/sitemap": "^3.7.7",
         "astro": "^7.4.14",
-        "marked": "^18.4.0",
         "resend": "^6.41.0",
         "xss": "^1.0.17"
     },
