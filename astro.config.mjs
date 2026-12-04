@@ -16,15 +16,9 @@ export default defineConfig({
                 page !== "https://flavienbonvin.com/newsletter/validate/" &&
                 page !== "https://flavienbonvin.com/newsletter/validated/",
         }),
-        mdx({
-            syntaxHighlight: "shiki",
-            shikiConfig: {
-                themes: {
-                    light: "rose-pine-dawn",
-                    dark: "catppuccin-frappe",
-                },
-            },
-        }),
+        // Inherits the markdown config below, so .md and .mdx articles share
+        // one code theme
+        mdx(),
     ],
 
     adapter: cloudflare(),
@@ -41,9 +35,11 @@ export default defineConfig({
     markdown: {
         syntaxHighlight: "shiki",
         shikiConfig: {
+            // Restrained palette (four hue families) that keeps every token
+            // above 4.5:1 on the page background, which code blocks use
             themes: {
-                light: "catppuccin-latte",
-                dark: "catppuccin-frappe",
+                light: "github-light-high-contrast",
+                dark: "github-dark-default",
             },
         },
     },
