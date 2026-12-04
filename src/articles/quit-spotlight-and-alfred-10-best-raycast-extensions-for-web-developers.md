@@ -1,5 +1,5 @@
 ---
-title: Quit Spotlight and Alfred, 10+ Best Raycast Extensions for Web Developers
+title: Quit Spotlight and Alfred, 10+ best Raycast extensions for web developers
 description: Raycast extensions are a great way to improve productivity. Here is a list of 10+ extensions carefully curated for web developers
 type: BEYOND
 publicationDate: 2022-11-28

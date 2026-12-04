@@ -1,5 +1,5 @@
 ---
-title: How Tana Made Me Choose Obsidian as My Note-Taking App and It’s Amazing
+title: How Tana made me choose Obsidian as my note-taking app and it’s amazing
 description: Choosing the right note-taking application can be overwhelming. I didn't fail to fall into this trap. Quick look on my decision process before choosing Obsidian
 type: BEYOND
 publicationDate: 2023-02-13

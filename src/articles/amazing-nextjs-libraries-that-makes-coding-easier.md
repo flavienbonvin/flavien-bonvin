@@ -1,5 +1,5 @@
 ---
-title: 8 Amazing NextJS Libraries That Make Coding Easier
+title: 8 amazing NextJS libraries that make coding easier
 description: 8 amazing NextJS libraries (with 4 bonus) that will make your life easier and your web application better!
 type: DEV
 publicationDate: 2022-07-04

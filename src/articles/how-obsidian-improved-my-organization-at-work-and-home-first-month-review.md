@@ -1,5 +1,5 @@
 ---
-title: How Obsidian Improved My Organization at Work and Home. First Month Review
+title: How Obsidian improved my organization at work and home. First month review
 description: Switching to Obsidian was motivated by Tana waitlist. Was it the right decision? My honest review after a few months using Obsidian
 type: BEYOND
 publicationDate: 2023-04-24
