@@ -40,9 +40,9 @@ interface Props {
         // Category theme (dark text keeps selections readable in dark mode)
         "selection:text-black",
         Astro.props.type === ArticleType.DEV &&
-            "selection:bg-dev/90 prose-a:hover:decoration-dev/90",
+            "selection:bg-dev/90 prose-a:hover:decoration-dev-ink",
         Astro.props.type === ArticleType.BEYOND &&
-            "selection:bg-beyond/90 prose-a:hover:decoration-beyond/90",
+            "selection:bg-beyond/90 prose-a:hover:decoration-beyond-ink",
     ]}
 >
     <slot />

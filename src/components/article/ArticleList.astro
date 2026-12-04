@@ -31,8 +31,8 @@ const numbers = await getArticleNumbers();
                         class:list={[
                             "flex-1 font-serif leading-snug tracking-tight text-pretty transition-colors",
                             isDev
-                                ? "group-hover:text-dev"
-                                : "group-hover:text-beyond",
+                                ? "group-hover:text-dev-ink"
+                                : "group-hover:text-beyond-ink",
                         ]}
                     >
                         {article.data.title}
@@ -41,8 +41,8 @@ const numbers = await getArticleNumbers();
                         class:list={[
                             "text-muted hidden shrink-0 font-mono text-xs tracking-widest transition-colors sm:block",
                             isDev
-                                ? "group-hover:text-dev"
-                                : "group-hover:text-beyond",
+                                ? "group-hover:text-dev-ink"
+                                : "group-hover:text-beyond-ink",
                         ]}
                     >
                         {formatArticleNumber(numbers.get(article.id))}

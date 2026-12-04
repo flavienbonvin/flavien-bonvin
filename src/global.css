@@ -14,13 +14,21 @@ html {
 
 :root {
     --background: oklch(98% 0 0);
-    --dev: oklch(78% 0.348 231.09);
-    --beyond: oklch(75% 0.227 32.82);
+    /*
+     * Each category has a fill (blocks, squares, selection) and an ink for
+     * text. The two share a hue across both themes; fills stay inside the
+     * Display P3 gamut so every browser renders them the same way, and inks
+     * keep 4.5:1 contrast on the background.
+     */
+    --dev: oklch(76.4% 0.184 221.5);
+    --beyond: oklch(73.2% 0.212 33.5);
+    --dev-ink: oklch(52% 0.12 221.5);
+    --beyond-ink: oklch(55% 0.19 33.5);
     --accent: oklch(89% 0.05 135);
     --ink: oklch(25% 0 102.07);
-    --muted: var(--color-zinc-500);
-    --focus: var(--color-zinc-400);
-    --divider: var(--color-zinc-200);
+    --muted: oklch(55% 0 0);
+    --focus: var(--color-neutral-400);
+    --divider: var(--color-neutral-200);
     --error: oklch(52% 0.2 15);
     --success: oklch(48% 0.13 165);
 }
@@ -29,13 +37,15 @@ html {
     :root {
         color-scheme: dark;
         --background: oklch(16% 0 0);
-        --dev: oklch(65% 0.2 210);
-        --beyond: oklch(70% 0.22 45);
+        --dev: oklch(72% 0.15 221.5);
+        --beyond: oklch(70% 0.19 33.5);
+        --dev-ink: var(--dev);
+        --beyond-ink: var(--beyond);
         --accent: oklch(89% 0.09 135);
         --ink: oklch(90% 0 0);
-        --muted: var(--color-zinc-500);
-        --focus: var(--color-zinc-600);
-        --divider: var(--color-zinc-800);
+        --muted: oklch(63% 0 0);
+        --focus: var(--color-neutral-600);
+        --divider: var(--color-neutral-800);
         --error: oklch(68% 0.2 15);
         --success: oklch(65% 0.13 165);
     }
@@ -45,6 +55,8 @@ html {
     --color-background: var(--background);
     --color-dev: var(--dev);
     --color-beyond: var(--beyond);
+    --color-dev-ink: var(--dev-ink);
+    --color-beyond-ink: var(--beyond-ink);
     --color-accent: var(--accent);
     --color-muted: var(--muted);
     --color-ink: var(--ink);

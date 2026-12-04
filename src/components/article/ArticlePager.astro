@@ -11,8 +11,8 @@ interface Props {
 const { type, newer, older } = Astro.props;
 const hover =
     type === ArticleType.DEV
-        ? "group-hover:text-dev"
-        : "group-hover:text-beyond";
+        ? "group-hover:text-dev-ink"
+        : "group-hover:text-beyond-ink";
 const links = [
     { article: older, label: "← Older", align: "" },
     { article: newer, label: "Newer →", align: "sm:text-right sm:col-start-2" },
