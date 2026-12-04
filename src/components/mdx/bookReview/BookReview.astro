@@ -22,9 +22,7 @@ const {
 } = Astro.props;
 ---
 
-<section
-    class="not-prose text-ink border-divider flex flex-col gap-6 border p-8 font-serif"
->
+<section class="not-prose text-ink border-divider flex flex-col gap-6 border p-8 font-serif">
     <header class="flex flex-col gap-3">
         <p class="text-muted font-mono text-xs tracking-widest uppercase">
             {author}
@@ -32,9 +30,7 @@ const {
         <h2 class="font-serif text-2xl font-bold tracking-tighter sm:text-3xl">
             {title}
         </h2>
-        <p class="font-serif text-sm text-pretty">
-            {description}
-        </p>
+        <p class="font-serif text-sm text-pretty">{description}</p>
     </header>
 
     <hr class="border-divider" />
@@ -45,23 +41,21 @@ const {
                 Merits
             </p>
             <ul class="flex flex-col gap-2">
-                {
-                    positivePoints.map((point) => (
-                        <li class="flex gap-3 text-sm">
-                            <span
-                                class:list={[
-                                    "shrink-0 font-mono font-bold",
-                                    type === ArticleType.DEV
-                                        ? "text-dev-ink"
-                                        : "text-beyond-ink",
-                                ]}
-                            >
-                                +
-                            </span>
-                            <span class="font-serif">{point}</span>
-                        </li>
-                    ))
-                }
+                {positivePoints.map((point) => (
+                    <li class="flex gap-3 text-sm">
+                        <span
+                            class:list={[
+                                "shrink-0 font-mono font-bold",
+                                type === ArticleType.DEV
+                                    ? "text-dev-ink"
+                                    : "text-beyond-ink",
+                            ]}
+                        >
+                            +
+                        </span>
+                        <span class="font-serif">{point}</span>
+                    </li>
+                ))}
             </ul>
         </div>
         <div class="flex flex-col gap-4">
@@ -69,16 +63,14 @@ const {
                 Criticism
             </p>
             <ul class="flex flex-col gap-2">
-                {
-                    negativePoints.map((point) => (
-                        <li class="flex gap-3 text-sm">
-                            <span class="text-muted shrink-0 font-mono font-bold">
-                                &minus;
-                            </span>
-                            <span class="font-serif">{point}</span>
-                        </li>
-                    ))
-                }
+                {negativePoints.map((point) => (
+                    <li class="flex gap-3 text-sm">
+                        <span class="text-muted shrink-0 font-mono font-bold">
+                            &minus;
+                        </span>
+                        <span class="font-serif">{point}</span>
+                    </li>
+                ))}
             </ul>
         </div>
     </div>
@@ -89,19 +81,14 @@ const {
         <p class="text-muted font-mono text-xs tracking-widest uppercase">
             Rating
         </p>
-        <div class="flex">
-            {
-                Array.from({ length: 5 }).map((_, index) => {
-                    return (
-                        <p class="text-muted">{index < rating ? "★" : "☆"}</p>
-                    );
-                })
-            }
-        </div>
-        <p
-            class="sr-only"
-            aria-label={`My rating of ${title} is ${rating} out of 5 stars`}
+        <div
+            class="text-muted flex"
+            role="img"
+            aria-label={`${rating} out of 5 stars`}
         >
-        </p>
+            {Array.from({ length: 5 }).map((_, index) => (
+                <span aria-hidden="true">{index < rating ? "★" : "☆"}</span>
+            ))}
+        </div>
     </div>
 </section>

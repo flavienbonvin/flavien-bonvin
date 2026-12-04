@@ -6,11 +6,9 @@ interface Props {
 const className = Astro.props.className;
 ---
 
-<div
-    class:list={[
-        "shrink-0 grid h-20 w-20 content-center justify-center text-white",
-        className,
-    ]}
->
-    <slot />
-</div>
+<figure class="m-0 flex shrink-0 flex-col gap-2">
+    <div aria-hidden="true" class:list={["h-20 w-20", className]}></div>
+    <figcaption class="text-muted m-0 font-mono text-xs">
+        <slot />
+    </figcaption>
+</figure>
