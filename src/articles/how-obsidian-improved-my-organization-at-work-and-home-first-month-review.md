@@ -15,7 +15,7 @@ Having to wait an indefinite amount of time to get access to Tana was what made 
 
 ## The problem I wanted to solve
 
-The main thing I was looking for was an overall improvement in my organisation for both my work and my personal life.
+The main thing I was looking for was an overall improvement in my organization for both my work and my personal life.
 
 At work, I have to switch between tasks quite frequently, and it was hard to remember the state I left something in or keep track of things in progress.
 
@@ -29,7 +29,7 @@ I now use Things to keep track of actionable things I have to do (as it's suppos
 
 ## First few days
 
-The first few days were a bit overwhelming. Obsidian is very powerful and doesn't provide much guidance when it comes to organisation. This is because there is no single right way to use Obsidian.
+The first few days were a bit overwhelming. Obsidian is very powerful and doesn't provide much guidance when it comes to organization. This is because there is no single right way to use Obsidian.
 
 I was confused by the mix of labels and folders and wasn't sure what the best way to organize my notes was.
 
@@ -37,7 +37,7 @@ Besides that, there was the plethora of plugins, both core and community. Which 
 
 One video helped me release a bit of pressure. I finally decided to use the tool instead of being in an active procrastination loop.
 
-https://www.youtube.com/watch?v=jwBZDQXopvc
+Video: [What I Learned from Obsidian Notetaking for a year](https://www.youtube.com/watch?v=jwBZDQXopvc), by Danny Hatcher.
 
 ## Review after a few months
 
@@ -45,7 +45,7 @@ I've now been using Obsidian for a few months, and I'm much more relaxed than in
 
 Obsidian is a tool that feels a bit like Things (on steroids). You are left with a blank slate and have to make the tool your own.
 
-### General organisation
+### General organization
 
 I ended up using a mix of folders and tags. They serve different purposes in my workflow and work well in combination.
 
@@ -99,7 +99,7 @@ There are a lot of things that I liked or that improved after using Obsidian for
 
 ### Organization improvement
 
-My initial goal was to improve organisation for both my work and my blog. After the initial setup, I can say that this was achieved. Having the option to create automatic tables is really important.
+My initial goal was to improve organization for both my work and my blog. After the initial setup, I can say that this was achieved. Having the option to create automatic tables is really important.
 
 The Dataview plugin plays a huge role in that. Using simple tags and metadata, I can format, filter and display information coming from different folders and notes. It's something I missed in the past, and that really helped me reduce the things I had to keep in mind.
 

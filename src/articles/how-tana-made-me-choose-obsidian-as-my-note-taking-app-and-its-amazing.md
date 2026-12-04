@@ -9,7 +9,7 @@ readingTime: 8
 
 I recently spent a lot of time thinking about using [Obsidian](https://obsidian.md/) over [Logseq](https://logseq.com/). This even made me think that I should stop using my current note-taking and to-do application.
 
-I feel like I have to make some changes to my system to manage my knowledge better and become a more organised person.
+I feel like I have to make some changes to my system to manage my knowledge better and become a more organized person.
 
 Let's go through my thought process and how I ended up switching my note-taking application.
 
@@ -22,14 +22,14 @@ It's hard for me to really know what the problem is, since it's the first time I
 - **Keeping track of what's happening at work**. I often work on multiple things in parallel, because I have several things to work on and often have to wait for other people.
 - **Keeping track of the blog ideas I have**. Currently, I have those ideas on [Things](https://culturedcode.com/things/) and on [Bear](https://bear.app/). This isn't working since I don't check either of those when I want to write; I just write a new article instead.
 - **Remembering when and what happened**. This often occurs at work. Something was changed, or a decision was made, but I cannot remember when or why. There are times when I cannot remember the decision altogether.
-- **Lack of organisation in my notes**. My current note-taking application doesn't support templates and lacks some of the more advanced features I think I need.
+- **Lack of organization in my notes**. My current note-taking application doesn't support templates and lacks some of the more advanced features I think I need.
 - **Keeping a daily to-do list and carrying over things that weren't done**. This isn't as big of an issue as the other points, since I'm using Things to manage my tasks. However, I'm not the best at being consistent with that.
 
 ## What is my current system?
 
 I currently use a combination of applications. That's not something I plan to stop, but I want to keep the number of tools to a minimum.
 
-Having multiple specialised applications is not a problem as long as they don't create too much friction.
+Having multiple specialized applications is not a problem as long as they don't create too much friction.
 
 - **Bear** as a writing application. That's where I write all of my blog posts.
 - **Things** as a to-do application. Most of my tasks are managed in Things, which is also where I plan my projects.
@@ -51,19 +51,19 @@ I spent quite some time watching videos about Logseq (I should have looked at [R
 
 I never took any meaningful notes in my life (like, never), whether during my studies or in my personal life. For most of my life, I went with the flow and life was kind to me.
 
-I faced some failures in my life, but I never thought too much about them. They happened and I moved on. It's only recently that I realised that living life on autopilot isn't sufficient and will create issues in the future.
+I faced some failures in my life, but I never thought too much about them. They happened and I moved on. It's only recently that I realized that living life on autopilot isn't sufficient and will create issues in the future.
 
 It's fun how thinking about changing a note-taking application turned into a therapy session.
 
 Back to notes: trying to solve a problem I never really faced is quite hard.
 
-> Should I use an outliner application such as Logseq, Roam or Workflowy? Should I go for an app that can be customised? Is Notion still a good option and is it good for me? What is good for me? What the hell is a graph, and how can this make my life easier?
+> Should I use an outliner application such as Logseq, Roam or Workflowy? Should I go for an app that can be customized? Is Notion still a good option and is it good for me? What is good for me? What the hell is a graph, and how can this make my life easier?
 
 As you can see, a lot of questions I have no answer to.
 
 ## What am I looking for?
 
-It's funny: I only asked myself this question when I realised that I could make an article out of my rambling thoughts.
+It's funny: I only asked myself this question when I realized that I could make an article out of my rambling thoughts.
 
 Here is a short list of what I am looking for.
 
@@ -71,7 +71,7 @@ Here is a short list of what I am looking for.
 - **Format freedom**. Another important point: I want to be able to have checklists, long texts, bullet lists, tables, and so on. I don't want to be stuck with one style of input.
 - **Simple file formatting or export options**. Using plain text files is great since they're future-proof. If the application dies, there will be another one that supports the format and will need minimal change. Bear uses Markdown and I wanted to have something similar.
 - **Central place for everything**. Ideally, I would like to have all my notes in a central place and avoid splitting them across several tools. Putting everything in one basket is bad when it comes to investment, but I feel like it's required for my notes.
-- **Synchronisation across devices**. I have a private and a work computer and a phone. Naturally, I want to be able to add, edit and delete notes from all of those devices.
+- **Synchronization across devices**. I have a private and a work computer and a phone. Naturally, I want to be able to add, edit and delete notes from all of those devices.
 - **Reasonable subscription price**. Being a developer, I know how critical recurring subscriptions are (I guess that's no secret). I want to support the creators of the application first to ensure a future for the application and second to support them for their work.
 - **Support for grammar checkers**. Since I write online, I want to make sure that I leave as few errors as possible. I use two apps for that: the free version of LanguageTool and Antidote. I want to be able to use at least one of them in the application to make a first sanity check.
 - **Not Notion**. I don't like Notion: it's clunky and tries to do everything. I feel like some people are getting a bit tired of it and the app is not as hyped as it used to be. Regardless of the hype, I don't like Notion and this was a no-go for me.
@@ -94,7 +94,7 @@ These factors are often created by companies wanting to sell their product. Whet
 
 This also applies to relationships. This time, irrational or emotional factors are influenced by society, our education or our situation. Ali Abdaal talks about this in a video about relationships and how not to end up alone in your life.
 
-https://www.youtube.com/watch?v=h-mxesCotgs
+Video: [8 Evidence-Based Tips that Helped Me Find Love](https://www.youtube.com/watch?v=h-mxesCotgs), by Ali Abdaal.
 
 To boil it down to its core, people approach relationships with expectations of how the person presents themselves to the world, when it's more interesting to focus on how the person actually is.
 
@@ -115,9 +115,9 @@ As I see things, there are 4 options right now:
 
 ### What did I decide?
 
-After some videos and some searching on [Tool Finder](https://toolfinder.xyz/), I decided to go for Obsidian.
+After some videos and some searching on [Tool Finder](https://toolfinder.com/), I decided to go for Obsidian.
 
-Side note: Tool Finder is a really great website for a quick overview of most productivity tools on the market. I highly recommend giving it a look. You can also check [Keep Productive](https://www.youtube.com/@keepproductive) videos on YouTube.
+Side note: Tool Finder is a really great website for a quick overview of most productivity tools on the market. I highly recommend giving it a look. You can also check the [Tool Finder](https://www.youtube.com/@toolfinderhq) channel on YouTube (formerly Keep Productive).
 
 I've known Obsidian for several years now, and I think it's finally time for me to test it.
 
@@ -127,15 +127,15 @@ I'll have time in the future to make it work properly. I'm sure I'm going to mak
 
 One video helped me a lot. It's basically someone addressing active procrastination (watching guides and videos about a subject without actually using or practicing it) and giving some advice to beginners.
 
-> Active procrastination is a deliberate delay of tasks in order to prioritise more important or beneficial activities. Although this approach may seem productive, it can be problematic if not managed properly, as it can lead to excessive procrastination and decreased overall productivity.
+> Active procrastination is a deliberate delay of tasks in order to prioritize more important or beneficial activities. Although this approach may seem productive, it can be problematic if not managed properly, as it can lead to excessive procrastination and decreased overall productivity.
 
 It's the bare minimum, and it encourages anyone to test, fail and adapt instead of trying to do everything perfectly the first time.
 
-https://youtu.be/jwBZDQXopvc
+Video: [What I Learned from Obsidian Notetaking for a year](https://www.youtube.com/watch?v=jwBZDQXopvc), by Danny Hatcher.
 
 ## First thoughts on Obsidian
 
-It's quite a new experience for me. I did some basic customisation: a theme, and the font I use in VS Code, [Cartograph](https://connary.com/cartograph.html).
+It's quite a new experience for me. I did some basic customization: a theme, and the font I use in VS Code, [Cartograph](https://connary.com/cartograph.html).
 
 My initial impressions are great. I enjoy using it and I write more notes than before. I still have quite a few blind spots, but I'll eventually sort them out.
 

@@ -70,7 +70,7 @@ I only had one issue with content collections. I initially exported a constant c
 
 Many popular JS frameworks use file-based routing. The structure of the application folder dictates the structure of the website/application. It's something I like since it helps understand the organization of the app in a blink.
 
-However, some routers ([NextJS](https://nextjs.org/docs/pages/building-your-application/routing), [SvelteKit](https://kit.svelte.dev/docs/routing)) use files with standard names inside a folder to shape the different routes. This is not something I'm firmly against, but I'm not sold on it either.
+However, some routers ([NextJS](https://nextjs.org/docs/pages/building-your-application/routing), [SvelteKit](https://svelte.dev/docs/kit/routing)) use files with standard names inside a folder to shape the different routes. This is not something I'm firmly against, but I'm not sold on it either.
 
 On the one hand, it allows the colocation of files and their corresponding components, making everything available in one place.
 
@@ -80,7 +80,7 @@ I was happy to see that Astro didn't copy the rest and stuck with named files. I
 
 For example, a contact page could be defined as follows:
 
-```
+```text
 src/pages/contact.astro        -> mysite.com/contact
 src/pages/contact/index.astro  -> mysite.com/contact
 ```
@@ -113,13 +113,13 @@ Fortunately, Astro alleviates this pain with its [integrations](https://astro.bu
 
 Adding a sitemap? It's as simple as running this command:
 
-```
+```bash
 pnpm astro add sitemap
 ```
 
 Deploying your application/website on Vercel? Add its adapter as follows:
 
-```
+```bash
 pnpm astro add vercel
 ```
 
@@ -132,7 +132,7 @@ For my project, I added the following integrations:
 - [Embeds](https://astro-embed.netlify.app/): Enables integration of YouTube/Vimeo videos, tweets, and link previews. It optimizes performance by loading only the essential elements to prevent layout shifts and downloads content only when requested by the user.
 - [MDX](https://docs.astro.build/en/guides/integrations-guide/mdx/): Adds support for the MDX file format, allowing articles to include custom components or embeds.
 - [Icon](https://github.com/natemoo-re/astro-icon#readme): Loads and optimizes any SVG file in the `/src/icons` folder. It provides flexibility to use various icon libraries to better fit the design needs.
-- [DB](https://docs.astro.build/en/guides/integrations-guide/db/): Incorporates support for [Astro DB](https://astro.build/db/), a LibSQL database useful for building features with user-generated content. A future episode of this series will cover this wonderful tool.
+- [DB](https://docs.astro.build/en/guides/integrations-guide/db/): Incorporates support for [Astro DB](https://docs.astro.build/en/guides/astro-db/), a LibSQL database useful for building features with user-generated content. A future episode of this series will cover this wonderful tool.
 
 In the end, my project configuration is tiny: only 27 lines.
 
