@@ -19,52 +19,62 @@ const pageMeta: PageMeta = {
 ---
 
 <Layout pageMeta={pageMeta}>
-    <PageHeader title="Hello, I’m Flavien Bonvin">
-        Frontend software engineer based in Switzerland.
-        <br /> Currently working at
+    <PageHeader eyebrow="About" marker="bg-ink" title="Hello, I’m Flavien Bonvin">
+        Frontend software engineer based in Switzerland.<br /> Currently working at
         <LinkInline
             href="https://www.proton.me"
             target="_blank"
-            className="hover:text-ink"
+            className="hover:text-ink">Proton</LinkInline
         >
-            Proton
-        </LinkInline>
     </PageHeader>
 
-    <section class="prose sm:prose-lg text-ink font-serif prose-p:font-serif prose-p:text-ink prose-p:text-pretty prose-a:text-ink prose-strong:text-ink prose-figcaption:font-serif prose-figcaption:italic prose-figcaption:text-muted pb-20">
-        <Image
-            src={flavien}
-            alt="Blog author picture"
-            class="sm:w-2/3"
-            width={1200}
-        />
-        <p>Hello. I’m Flavien Bonvin, a Swiss frontend engineer.</p>
-        <p>
-            I’m currently working at <LinkInline
-                href="https://www.proton.me"
-                target="_blank"
-                className="hover:text-ink">Proton</LinkInline
-            >, more specifically on Proton Mail and Proton Calendar. Before
-            that, I worked in a small Lausanne-based agency.
-        </p>
+    <section
+        class="prose sm:prose-lg text-ink font-serif prose-p:font-serif prose-p:text-ink prose-p:text-pretty prose-a:text-ink prose-strong:text-ink prose-figcaption:font-serif prose-figcaption:italic prose-figcaption:text-muted pb-20"
+    >
+        <!-- Portrait and introduction share a row, both hanging from the same top line -->
+        <div class="grid gap-8 sm:grid-cols-2 sm:items-start">
+            <Image
+                src={flavien}
+                alt="Blog author picture"
+                class="m-0! w-full"
+                width={1200}
+            />
+            <!-- The first line is trimmed to its cap height, so the top of
+                 the letters meets the top of the photo -->
+            <div
+                class="[&>p:first-child]:mt-0 [&>p:first-child]:[text-box:trim-start_cap_alphabetic] [&>p:last-child]:mb-0"
+            >
+                <p>Hello. I’m Flavien Bonvin, a Swiss frontend engineer.</p>
+                <p>
+                    I’m currently working at <LinkInline
+                        href="https://www.proton.me"
+                        target="_blank"
+                        className="hover:text-ink">Proton</LinkInline
+                    >, more specifically on Proton Mail and Proton Calendar.
+                    Before that, I worked in a small Lausanne-based agency.
+                </p>
+            </div>
+        </div>
         <hr class="border-divider" />
         <p>
             I have many hobbies: mountaineering, sports, cold plunges in Lake
-            Geneva, coffee, and reading. You’ll find those interests in the{" "}
-            <LinkInline href="/articles/beyond">beyond</LinkInline> section of
-            the blog. Technical articles live in the{" "}
-            <LinkInline href="/articles/dev">dev</LinkInline> section.
+            Geneva, coffee, and reading. You’ll find those interests in the <LinkInline
+                href="/articles/beyond">beyond</LinkInline
+            > section of the blog. Technical articles live in the <LinkInline
+                href="/articles/dev">dev</LinkInline
+            > section.
         </p>
-        <figure>
+        <!-- Caption set beside the picture, in the free third of the grid -->
+        <figure class="grid gap-3 sm:grid-cols-3 sm:items-end sm:gap-8">
             <Image
                 src={alps}
                 alt="Picture taken in the middle of the alps, in the village where I grew up"
-                class="sm:w-2/3"
+                class="m-0 w-full sm:col-span-2"
                 width={1200}
             />
-            <figcaption class="text-pretty">
-                View of the alps from the village where I grew up
-            </figcaption>
+            <figcaption class="m-0 text-pretty"
+                >View of the alps from the village where I grew up</figcaption
+            >
         </figure>
 
         <p>
