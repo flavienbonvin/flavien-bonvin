@@ -1,5 +1,6 @@
 ---
 import { getFormattedDate } from "@utils/date";
+import { formatArticleNumber, getArticleNumbers } from "@data/articles";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -7,18 +8,38 @@ interface Props {
 }
 
 const { article } = Astro.props;
+const numbers = await getArticleNumbers();
+
+const specs = [
+    { label: "Issue", value: formatArticleNumber(numbers.get(article.id)) },
+    {
+        label: "Published",
+        value: getFormattedDate(article.data.publicationDate),
+        datetime: article.data.publicationDate.toISOString(),
+    },
+    { label: "Reading", value: `${article.data.readingTime} min` },
+];
 ---
 
-<header class="mb-10">
-    <div class="text-muted mb-2 flex items-center gap-3 font-mono text-xs tracking-wider uppercase">
-        <time datetime={article.data.publicationDate.toISOString()}>
-            {getFormattedDate(article.data.publicationDate)}
-        </time>
-        <span aria-hidden="true">·</span>
-        <p>{article.data.readingTime} min read</p>
-    </div>
+<header class="not-prose mb-10">
+    <!-- Four equal columns, the last one left empty: the third starts at the
+         middle, where the tags in the color block below start too -->
+    <dl class="mb-10 grid grid-cols-3 font-mono text-xs tracking-widest uppercase sm:grid-cols-4">
+        {specs.map(({ label, value, datetime }) => (
+            <div>
+                <dt class="text-muted mb-1">{label}</dt>
+                <dd class="text-ink">
+                    {datetime ? (
+                        <time datetime={datetime}>{value}</time>
+                    ) : (
+                        value
+                    )}
+                </dd>
+            </div>
+        ))}
+    </dl>
 
-    <h1 class="font-serif text-3xl leading-tight font-bold tracking-tighter text-balance sm:text-4xl">
+    <h1 class="text-ink font-serif text-4xl leading-[1.05] font-bold tracking-tighter text-balance sm:text-5xl">
         {article.data.title}
     </h1>
 </header>

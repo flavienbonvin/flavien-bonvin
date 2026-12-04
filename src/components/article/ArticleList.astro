@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getFormattedDate } from "@utils/date";
+import { formatArticleNumber, getArticleNumbers } from "@data/articles";
 import { ArticleType } from "interface";
 
 interface Props {
@@ -8,10 +9,12 @@ interface Props {
 }
 
 const { articles } = Astro.props;
+const numbers = await getArticleNumbers();
 ---
 
-<ul class="mb-16">
+<ul class="mb-20">
     {articles.map((article) => {
+        const isDev = article.data.type === ArticleType.DEV;
         return (
             <li>
                 <a
@@ -24,16 +27,26 @@ const { articles } = Astro.props;
                     >
                         {getFormattedDate(article.data.publicationDate)}
                     </time>
-                    <h2
+                    <h3
                         class:list={[
-                            "font-serif leading-snug tracking-tight text-pretty transition-colors",
-                            article.data.type === ArticleType.DEV
+                            "flex-1 font-serif leading-snug tracking-tight text-pretty transition-colors",
+                            isDev
                                 ? "group-hover:text-dev"
                                 : "group-hover:text-beyond",
                         ]}
                     >
                         {article.data.title}
-                    </h2>
+                    </h3>
+                    <span
+                        class:list={[
+                            "text-muted hidden shrink-0 font-mono text-xs tracking-widest transition-colors sm:block",
+                            isDev
+                                ? "group-hover:text-dev"
+                                : "group-hover:text-beyond",
+                        ]}
+                    >
+                        {formatArticleNumber(numbers.get(article.id))}
+                    </span>
                 </a>
             </li>
         );

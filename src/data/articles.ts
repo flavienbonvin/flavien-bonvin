@@ -29,3 +29,17 @@ export const getBeyondArticles = async (limit?: number) => {
         .sort(sortArticlesByPublicationDate)
         .slice(0, limit);
 };
+
+// Issue number of an article: its position in the whole archive, oldest
+// first, like a periodical. Stable as long as dates don't change.
+export const getArticleNumbers = async () => {
+    const articles = await getAllArticles();
+    const sorted = [...articles].sort(
+        (a, b) =>
+            a.data.publicationDate.getTime() - b.data.publicationDate.getTime(),
+    );
+    return new Map(sorted.map((article, index) => [article.id, index + 1]));
+};
+
+export const formatArticleNumber = (number = 0) =>
+    `Nº ${String(number).padStart(3, "0")}`;
