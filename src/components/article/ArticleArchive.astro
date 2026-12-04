@@ -1,0 +1,81 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatArticleNumber, getArticleNumbers } from "@data/articles";
+import { ArticleType } from "interface";
+
+interface Props {
+    articles: CollectionEntry<"articles">[];
+}
+
+const { articles } = Astro.props;
+const numbers = await getArticleNumbers();
+
+// Articles arrive sorted by date, newest first, so years stay in order
+const years = articles.reduce<Map<number, CollectionEntry<"articles">[]>>(
+    (acc, article) => {
+        const year = article.data.publicationDate.getFullYear();
+        acc.set(year, [...(acc.get(year) ?? []), article]);
+        return acc;
+    },
+    new Map(),
+);
+
+const getShortDate = (date: Date) =>
+    date.toLocaleDateString("en", { day: "2-digit", month: "short" });
+---
+
+<div class="mb-20">
+    {[...years].map(([year, yearArticles]) => (
+        <section class="border-divider grid border-t sm:grid-cols-[6rem_1fr] sm:gap-x-5">
+            <h2 class="text-ink pt-4 pb-2 font-mono text-xs font-bold tracking-widest sm:pb-0">
+                {year}
+            </h2>
+            <ul>
+                {yearArticles.map((article, index) => {
+                    const isDev = article.data.type === ArticleType.DEV;
+                    return (
+                        <li>
+                            <a
+                                href={`/articles/${article.id}`}
+                                class:list={[
+                                    "group border-divider flex items-baseline gap-5 py-4",
+                                    index > 0 && "border-t",
+                                ]}
+                            >
+                                <time
+                                    datetime={article.data.publicationDate.toISOString()}
+                                    class="text-muted w-12 shrink-0 font-mono text-xs"
+                                >
+                                    {getShortDate(article.data.publicationDate)}
+                                </time>
+                                <h3
+                                    class:list={[
+                                        "flex-1 font-serif leading-snug tracking-tight text-pretty transition-colors",
+                                        isDev
+                                            ? "group-hover:text-dev"
+                                            : "group-hover:text-beyond",
+                                    ]}
+                                >
+                                    {article.data.title}
+                                </h3>
+                                <span
+                                    class:list={[
+                                        "text-muted hidden shrink-0 font-mono text-xs tracking-widest transition-colors sm:block",
+                                        isDev
+                                            ? "group-hover:text-dev"
+                                            : "group-hover:text-beyond",
+                                    ]}
+                                >
+                                    {formatArticleNumber(
+                                        numbers.get(article.id),
+                                    )}
+                                </span>
+                            </a>
+                        </li>
+                    );
+                })}
+            </ul>
+        </section>
+    ))}
+    <div class="border-divider border-t"></div>
+</div>

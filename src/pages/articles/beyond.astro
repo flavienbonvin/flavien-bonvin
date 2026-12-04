@@ -1,7 +1,7 @@
 ---
 import Layout from "@ui/layout/Layout.astro";
 import PageHeader from "@ui/shared/PageHeader.astro";
-import ArticleList from "@ui/article/ArticleList.astro";
+import ArticleArchive from "@ui/article/ArticleArchive.astro";
 import type { PageMeta } from "interface";
 
 import { getBeyondArticles } from "@data/articles";
@@ -16,8 +16,12 @@ const pageMeta: PageMeta = {
 ---
 
 <Layout pageMeta={pageMeta}>
-    <PageHeader title="Beyond the editor">
+    <PageHeader
+        eyebrow={`Beyond, ${beyondArticles.length} articles`}
+        marker="bg-beyond"
+        title="Beyond the editor"
+    >
         {pageMeta.description}
     </PageHeader>
-    <ArticleList articles={beyondArticles} />
+    <ArticleArchive articles={beyondArticles} />
 </Layout>
