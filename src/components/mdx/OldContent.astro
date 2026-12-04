@@ -17,4 +17,11 @@ const yearsSinceRelease =
         This article is {yearsSinceRelease} years old. Its content may no longer reflect
         the current state of the industry or my views.
     </p>
+    {
+        Astro.slots.has("default") && (
+            <div class="text-muted font-serif text-sm text-pretty [&_code]:font-mono [&_code]:text-xs">
+                <slot />
+            </div>
+        )
+    }
 </aside>

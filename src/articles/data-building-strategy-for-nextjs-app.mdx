@@ -1,11 +1,13 @@
 ---
 title: What does CSR, SSR, SSG and ISR means and why should you care?
-description: NextJS offers many ways to generate pages on the server to ensure fast page load. Let's see what CSR, SSR, SSG and IRS means!
+description: NextJS offers many ways to generate pages on the server to ensure fast page load. Let's see what CSR, SSR, SSG and ISR means!
 type: DEV
 publicationDate: 2022-11-07
 tags: [nextjs, typescript]
 readingTime: 10
 ---
+
+import OldContent from "../components/mdx/OldContent.astro";
 
 One of the selling points of NextJS is the ability of rendering React pages on a server. This can ensure better performance and make the page SEO friendly meaning that search engine will index your pages.
 
@@ -13,7 +15,12 @@ NextJS offers 3 methods to generate pages on a server, this article will detail 
 
 **By default React will try to render pages on the server. If the page contains static content, you can assume that it will be statically generated. If your page contains dynamic content, you’ll be able to choose between static generation (SSG) by using the getStaticProps method or server side rendering (SSR) with the getServerSideProps method. If your content can change, you can use Incremental Static Regeneration (ISR) to rebuild pages after a given interval. Each method will be reviewed in the rest of this article.**
 
-> NextJS 13 updates bring a lot of change to the way the pages are built. However, the layout RFC is still in beta at the time of writing. The information of this article is still up-to-date if you’re not using the new layout.
+<OldContent publicationYear={2022}>
+    It covers the Pages Router (`getServerSideProps`, `getStaticProps`,
+    `getStaticPaths`). Since Next.js 13, the App Router renders pages with
+    Server Components and caching options instead, though the four strategies
+    described here still apply.
+</OldContent>
 
 ## tl;dr
 
@@ -22,7 +29,7 @@ This article gives many and can be a bit lengthy. Here is a quick summary if you
 Data type and stability is the ultimate determining factor when it comes to page building strategies. Understanding how your data can change is what will define the appropriate data-fetching and page-rendering method.
 
 - All pages without data fetching will be statically rendered
-- If your content doesn’t change, it’s better to use Server Side Generation (SSG). It allows generating pages once (at build time) and great performances. This method is what’s recommended by the NextJS team.
+- If your content doesn’t change, it’s better to use Static Site Generation (SSG). It allows generating pages once (at build time) and great performances. This method is what’s recommended by the NextJS team.
 - If your content change you have two options. The first one is to build the page at each request with Server Side Rendering (SSR), this can slow page speed but ensure that the data is fresh. The second option is to use Incremental Static Regeneration (ISR), it’s a process where pages are cached for a configured about of time and rebuilt once the cache is stale.
 - Fetching data on the server isn’t always required. Statically building a page skeleton and fetching data on the client (using suspense) are also a viable solution in some use cases.
 
@@ -96,9 +103,9 @@ Executing the `getServerSideProps` method at each request comes at the cost of s
 
 Besides that, executing code each time requires compute. This compute can be an energy waste if another strategy such as SSG or ISR) is more suited. Even if the free tier of Vercel is quite generous, it’s not an excuse to run code for the sake of it.
 
-## NextJS Server Side Generation (SSG)
+## NextJS Static Site Generation (SSG)
 
-Server Side Generation (SSG) means generating the page once, at build time meaning when compiling the project, and using this page for every request until next deployment.
+Static Site Generation (SSG) means generating the page once, at build time meaning when compiling the project, and using this page for every request until next deployment.
 
 This is the scenario NextJS recommends since it’s the one that offers the best performances but comes at the cost of data freshness. The compiled pages are hosted on CDN ensuring fast response regardless of the location of the location of the visitor.
 
@@ -167,7 +174,7 @@ Using `getStaticPaths` allows the generation of all the dynamic pages that are r
 
 ### SSG timings
 
-![Server side generation on NextJS](../assets/articles/data-building-strategy-for-nextjs-app/flavien_bonvin_ssg_process.webp "Server side generation on NextJS")
+![Static site generation on NextJS](../assets/articles/data-building-strategy-for-nextjs-app/flavien_bonvin_ssg_process.webp "Static site generation on NextJS")
 
 Pages that are using SSG are built as follows
 
