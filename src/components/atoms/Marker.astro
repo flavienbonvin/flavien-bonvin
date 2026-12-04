@@ -1,0 +1,12 @@
+---
+// Solid square in a theme color. Echoes the color block that opens each
+// article, so the same sign marks a category everywhere on the site.
+interface Props {
+    className: string;
+}
+---
+
+<span
+    aria-hidden="true"
+    class:list={["inline-block size-2 shrink-0", Astro.props.className]}
+></span>

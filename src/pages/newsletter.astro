@@ -35,7 +35,11 @@ const successMessage = result?.data?.success
 ---
 
 <Layout pageMeta={pageMeta} hideNewsletter>
-    <PageHeader title="Read the blog by email">
+    <PageHeader
+        eyebrow="Newsletter"
+        marker="bg-ink"
+        title="Read the blog by email"
+    >
         {pageMeta.description}
     </PageHeader>
     <form
@@ -57,8 +61,7 @@ const successMessage = result?.data?.success
             class="cf-turnstile"
             data-sitekey={turnstileSiteKey}
             data-theme="auto"
-        >
-        </div>
+        ></div>
 
         <button
             class="border-divider hover:border-focus w-full cursor-pointer border px-4 py-2.5 font-mono text-xs tracking-widest uppercase transition-colors"
@@ -72,18 +75,17 @@ const successMessage = result?.data?.success
         is:inline
         src="https://challenges.cloudflare.com/turnstile/v0/api.js"
         async
-        defer></script>
+        defer
+    ></script>
 
     <div class="mt-4 h-4 font-mono text-xs">
         {errorMessage && <p class="text-error">{errorMessage}</p>}
         {successMessage && <p class="text-success">{successMessage}</p>}
-        {
-            inputErrors && (
-                <p class="text-error" id="error">
-                    {inputErrors.join(",")}
-                </p>
-            )
-        }
+        {inputErrors && (
+            <p class="text-error" id="error">
+                {inputErrors.join(",")}
+            </p>
+        )}
     </div>
 
     <div class="mt-16 mb-20">

@@ -1,5 +1,6 @@
 ---
 import LinkGhost from "@ui/atoms/LinkGhost.astro";
+import Marker from "@ui/atoms/Marker.astro";
 import Layout from "@ui/layout/Layout.astro";
 import { type PageMeta } from "interface";
 
@@ -11,7 +12,11 @@ const pageMeta: PageMeta = {
 
 <Layout pageMeta={pageMeta} hideNewsletter>
     <div class="py-20">
-        <h1 class="mb-4 font-serif text-6xl font-bold tracking-tighter sm:text-8xl">
+        <p class="text-muted mb-5 flex items-center gap-3 font-mono text-xs tracking-widest uppercase">
+            <Marker className="bg-error" />
+            Page not found
+        </p>
+        <h1 class="mb-6 font-serif text-[8rem] leading-[0.85] font-bold tracking-tighter sm:text-[14rem]">
             404
         </h1>
         <p class="text-muted mb-8 font-serif text-lg">You’re lost my friend.</p>

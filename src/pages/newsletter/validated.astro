@@ -12,10 +12,11 @@ const pageMeta: PageMeta = {
 
 <Layout pageMeta={pageMeta} hideNewsletter>
     <div class="my-20">
-        <p class="text-success mb-4 font-mono text-xs tracking-widest uppercase">
-            Newsletter
-        </p>
-        <PageHeader title="Subscription confirmed">
+        <PageHeader
+            eyebrow="Newsletter"
+            marker="bg-success"
+            title="Subscription confirmed"
+        >
             One article at a time. No campaigns, no filler.
         </PageHeader>
         <LinkGhost

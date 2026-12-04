@@ -1,13 +1,25 @@
 ---
+import Marker from "@ui/atoms/Marker.astro";
+
 interface Props {
     title: string;
+    // Mono label above the title, e.g. the section name or an article count
+    eyebrow?: string;
+    // Background class for the square next to the eyebrow
+    marker?: string;
 }
 
-const { title } = Astro.props;
+const { title, eyebrow, marker } = Astro.props;
 ---
 
-<header class="mb-10">
-    <h1 class="mb-3 font-serif text-4xl font-bold tracking-tighter sm:text-5xl">
+<header class="mb-12">
+    {eyebrow && (
+        <p class="text-muted mb-5 flex items-center gap-3 font-mono text-xs tracking-widest uppercase">
+            {marker && <Marker className={marker} />}
+            {eyebrow}
+        </p>
+    )}
+    <h1 class="mb-3 font-serif text-4xl font-bold tracking-tighter text-balance sm:text-5xl">
         {title}
     </h1>
     <p class="text-muted font-serif text-sm italic">
